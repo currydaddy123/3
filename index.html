@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GR101EL – Chapters 6 & 7 (Lessons 7 & 9) Practice</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: #f0ebf8;
+    color: #202124;
+    padding: 24px 12px 80px;
+    min-height: 100vh;
+  }
+  .form-wrap { max-width: 760px; margin: 0 auto; }
+
+  .header-card {
+    background: #fff;
+    border-radius: 8px;
+    border-top: 10px solid #673ab7;
+    padding: 24px 24px 28px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.08);
+  }
+  .header-card h1 {
+    font-size: 32px;
+    font-weight: 400;
+    color: #202124;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .header-card .subtitle {
+    font-size: 14px;
+    color: #5f6368;
+    margin-bottom: 16px;
+  }
+  .header-card .desc {
+    font-size: 14px;
+    color: #202124;
+    line-height: 1.5;
+    padding-top: 16px;
+    border-top: 1px solid #dadce0;
+  }
+  .required-note {
+    font-size: 12px;
+    color: #d93025;
+    margin-top: 12px;
+  }
+
+  .chapter-card {
+    background: #fff;
+    border-radius: 8px;
+    border-left: 6px solid #673ab7;
+    padding: 18px 24px;
+    margin: 18px 0 12px;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.08);
+  }
+  .chapter-card h2 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #673ab7;
+    margin-bottom: 4px;
+  }
+  .chapter-card .ch-meta {
+    font-size: 13px;
+    color: #5f6368;
+  }
+  .section-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 24px 6px;
+  }
+
+  .q-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.08);
+    transition: box-shadow 0.15s;
+  }
+  .q-card:focus-within {
+    box-shadow: 0 1px 3px rgba(60,64,67,0.16);
+  }
+  .q-text {
+    font-size: 15px;
+    color: #202124;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .q-text .num {
+    font-weight: 500;
+    color: #5f6368;
+    margin-right: 4px;
+  }
+  .q-text .req-star { color: #d93025; margin-left: 2px; }
+
+  .options { display: flex; flex-direction: column; gap: 4px; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #202124;
+    line-height: 1.45;
+    transition: background 0.1s;
+  }
+  .opt-label:hover { background: #f8f4fc; }
+  .opt-label input {
+    margin-top: 2px;
+    accent-color: #673ab7;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .opt-label .opt-letter {
+    color: #5f6368;
+    font-weight: 500;
+    margin-right: 2px;
+  }
+
+  .q-card.correct { border-left: 4px solid #1e8e3e; }
+  .q-card.incorrect { border-left: 4px solid #d93025; }
+  .q-card.unanswered { border-left: 4px solid #f9ab00; }
+
+  .opt-label.correct-opt {
+    background: #e6f4ea;
+    color: #1e8e3e;
+    font-weight: 500;
+  }
+  .opt-label.wrong-pick {
+    background: #fce8e6;
+    color: #d93025;
+    text-decoration: line-through;
+  }
+  .opt-label.correct-opt::after {
+    content: '✓';
+    margin-left: auto;
+    color: #1e8e3e;
+    font-weight: 700;
+  }
+  .opt-label.wrong-pick::after {
+    content: '✗';
+    margin-left: auto;
+    color: #d93025;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .result-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .result-tag.r-correct { background: #e6f4ea; color: #1e8e3e; }
+  .result-tag.r-wrong { background: #fce8e6; color: #d93025; }
+  .result-tag.r-blank { background: #fef7e0; color: #b06000; }
+
+  .submit-bar {
+    position: sticky;
+    bottom: 16px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-top: 24px;
+    box-shadow: 0 2px 8px rgba(60,64,67,0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .progress-text { font-size: 13px; color: #5f6368; }
+  .btn {
+    background: #673ab7;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.25px;
+    transition: background 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { background: #5e35b1; box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
+  .btn-secondary {
+    background: #fff;
+    color: #673ab7;
+    border: 1px solid #dadce0;
+  }
+  .btn-secondary:hover { background: #f8f4fc; }
+
+  .score-panel {
+    background: linear-gradient(135deg, #673ab7 0%, #9c27b0 100%);
+    color: #fff;
+    border-radius: 8px;
+    padding: 32px 24px;
+    margin-bottom: 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(60,64,67,0.16);
+  }
+  .score-panel.hidden { display: none; }
+  .score-panel h2 { font-size: 22px; font-weight: 400; margin-bottom: 8px; }
+  .score-big {
+    font-size: 56px;
+    font-weight: 300;
+    line-height: 1;
+    margin: 16px 0 8px;
+  }
+  .score-pct { font-size: 18px; opacity: 0.9; }
+  .score-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .score-breakdown div { background: rgba(255,255,255,0.15); padding: 8px 14px; border-radius: 16px; }
+
+  .form-footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #5f6368;
+    padding: 12px;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px 8px 80px; }
+    .header-card h1 { font-size: 24px; }
+    .q-card, .header-card { padding: 16px; }
+    .score-big { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="form-wrap">
+
+  <div class="header-card">
+    <h1>GR101EL – Chapters 6 & 7 Practice</h1>
+    <p class="subtitle">Lessons 7 & 9 Combined · 147 Questions · 97 MCQ · 50 True/False</p>
+    <p class="desc">
+      Practice quiz from <strong>Lesson 7</strong> (Chapter 6 – Reading, Research & Writing: Mary Haynes' story, reading comprehension setup, the SQ3R method explained step-by-step, Pavlov's classical conditioning, Bloom's Taxonomy six levels, annotation & highlighting) and <strong>Lesson 9</strong> (Chapter 7 – Note-Taking, Memory & Studying: Chandra McQueen's story, the 24-Hour Rule, Outline Method, Cornell T-Note System, Think Links, chunking, flash cards, and memory techniques). Answer all questions then click <strong>Submit</strong>.
+    </p>
+    <p class="required-note">* Indicates required question</p>
+  </div>
+
+  <div id="score-panel" class="score-panel hidden">
+    <h2>Your Score</h2>
+    <div class="score-big" id="score-big">0 / 147</div>
+    <div class="score-pct" id="score-pct">0%</div>
+    <div class="score-breakdown">
+      <div>✓ Correct: <strong id="s-correct">0</strong></div>
+      <div>✗ Wrong: <strong id="s-wrong">0</strong></div>
+      <div>— Skipped: <strong id="s-blank">0</strong></div>
+    </div>
+  </div>
+
+  <form id="quiz-form" novalidate>
+    <div id="questions-container"></div>
+
+    <div class="submit-bar">
+      <span class="progress-text" id="progress-text">0 of 147 answered</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary" id="reset-btn">Clear form</button>
+        <button type="submit" class="btn" id="submit-btn">Submit</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="form-footer">Practice quiz · auto-graded · Chapters 6 & 7 (Lessons 7 & 9)</div>
+</div>
+
+<script>
+const QUIZ_DATA = [{"title": "Chapters 6 & 7 – Lessons 7 & 9 Combined", "mcqs": [{"text": "What was Mary Haynes' major at Stanford University?", "options": ["Sociology", "Psychology", "Communication", "English"], "correct": 2}, {"text": "What kind of family did Mary Haynes come from?", "options": ["A wealthy business family", "A politically active family", "An academic family of professors", "A military family"], "correct": 1}, {"text": "Mary Haynes excelled in academics but struggled with what?", "options": ["Reading the textbooks", "Discussing ideas with classmates", "Writing papers", "Attending classes"], "correct": 2}, {"text": "What personal tragedy affected Mary Haynes' learning experience?", "options": ["Her own illness", "A friend's younger brother died from chickenpox complications, then her friend's father died of a heart attack", "She failed multiple classes", "She lost her scholarship"], "correct": 1}, {"text": "Through which class did Mary explore grief from a sociological perspective?", "options": ["Psychology class", "Sociology class", "Communication class", "Philosophy class"], "correct": 1}, {"text": "What is the main idea drawn from Mary Haynes' story?", "options": ["Only academic skills matter in college", "Success in college requires both academic skills and emotional resilience", "Personal tragedies should be ignored to focus on academics", "Writing is more important than reading"], "correct": 1}, {"text": "What should you ask yourself BEFORE reading?", "options": ["Who wrote this?", "Why am I reading this and what do I need to get out of it?", "How long will it take?", "Is this worth the price?"], "correct": 1}, {"text": "What document provides guidance on what to focus on while reading for a class?", "options": ["The dictionary", "The syllabus", "Other students' notes", "The library catalog"], "correct": 1}, {"text": "When choosing a study location, the chapter recommends:", "options": ["Always the library", "A place with minimal distractions, considering self-knowledge", "Wherever your friends are studying", "The cafeteria during meal times"], "correct": 1}, {"text": "How should you decide your time of day for reading?", "options": ["Always read in the morning", "Read whenever assigned", "Choose based on self-knowledge — night owls focus better at night, morning people earlier", "Read only when there are no distractions"], "correct": 2}, {"text": "How should you prioritize college reading assignments?", "options": ["Alphabetical order", "By deadlines and complexity", "By how interesting they are", "Randomly"], "correct": 1}, {"text": "Which of the following is NOT one of the three Key Reading Purposes from Key 6.1?", "options": ["To understand (grasp key concepts)", "To evaluate analytically (critically assess information)", "To memorize every word verbatim", "For practical application (use the material in real-world contexts)"], "correct": 2}, {"text": "What is the realistic expectation for difficult college reading material?", "options": ["You should master it on the first read", "Don't expect to master difficult material on the first read; build understanding over multiple readings", "Skip difficult material", "Only read summaries"], "correct": 1}, {"text": "Which of the following is an example of an INTERNAL distraction?", "options": ["A noisy roommate", "Hunger or restlessness", "Notifications on your phone", "Construction noise outside"], "correct": 1}, {"text": "How can you manage external distractions while studying?", "options": ["Ignore them and hope they go away", "Choose a quiet study environment or use headphones to minimize noise", "Study with louder music", "Stop studying altogether"], "correct": 1}, {"text": "What can boost concentration when reading challenging material?", "options": ["Forcing yourself to read with no breaks", "Connecting reading material to personal goals (intrinsic motivation)", "Reading silently in a busy area", "Reading multiple chapters at once"], "correct": 1}, {"text": "How is reading described in Chapter 6?", "options": ["A one-way communication from author to reader", "A two-way communication between author and reader", "A passive process of receiving information", "Only useful for memorization"], "correct": 1}, {"text": "What does SQ3R stand for?", "options": ["Skim, Question, Read, Recite, Review", "Survey, Question, Read, Recite, Review", "Study, Quiz, Read, Recall, Review", "Scan, Question, Read, Reflect, Repeat"], "correct": 1}, {"text": "What is the FIRST step of SQ3R?", "options": ["Question", "Survey", "Read", "Review"], "correct": 1}, {"text": "What is the purpose of the 'Survey' step in SQ3R?", "options": ["To memorize all the content", "To preview the material and identify key ideas before diving into details", "To read the chapter in full", "To take notes on every paragraph"], "correct": 1}, {"text": "Which of the following is a 'front matter' surveying tool?", "options": ["Glossary", "Index", "Table of contents and preface", "Bibliography"], "correct": 2}, {"text": "Which of the following is a 'back matter' surveying tool?", "options": ["Table of contents", "Preface", "Glossaries, indexes, and bibliographies", "Chapter title"], "correct": 2}, {"text": "What is the purpose of the 'Question' step in SQ3R?", "options": ["To test classmates", "To increase engagement, comprehension, and make learning active", "To finish reading faster", "To skip difficult sections"], "correct": 1}, {"text": "How should you create questions during the SQ3R Question step?", "options": ["Copy questions from another book", "Look at chapter headings and create guiding questions; if no headings, divide material into sections", "Ask the instructor", "Use only the questions at the end of the chapter"], "correct": 1}, {"text": "What scientific experiment is used as an example for the SQ3R method?", "options": ["Skinner's box", "Pavlov's classical conditioning experiment with dogs", "Milgram's obedience experiment", "Watson's Little Albert experiment"], "correct": 1}, {"text": "In Pavlov's experiment, what is the Unconditioned Stimulus (US)?", "options": ["The bell", "Food (which naturally triggers salivation)", "Salivation", "The dog"], "correct": 1}, {"text": "In Pavlov's experiment, what is the Unconditioned Response (UR)?", "options": ["The bell ringing", "Salivation in response to food", "Food being presented", "The dog's hunger"], "correct": 1}, {"text": "In Pavlov's experiment, what is the Conditioned Stimulus (CS)?", "options": ["Food", "The dog itself", "A neutral stimulus (the bell) that, after pairing with food, triggers salivation", "The dog's saliva"], "correct": 2}, {"text": "In Pavlov's experiment, what is the Conditioned Response (CR)?", "options": ["Hunger", "Learned salivation at the sound of the bell", "The dog barking", "Food being delivered"], "correct": 1}, {"text": "How does Pavlov's experiment relate to reading, according to the chapter?", "options": ["Reading should always be done with food rewards", "Just like the dogs learned through repetition, your brain learns to recognize key concepts through practice and active engagement", "Reading conditions you to dislike books", "It teaches you to ignore distractions"], "correct": 1}, {"text": "Whose research categorized different levels of thinking into a taxonomy?", "options": ["Pavlov", "Benjamin Bloom", "Howard Gardner", "Carl Jung"], "correct": 1}, {"text": "How many levels of critical questioning does Bloom's Taxonomy have?", "options": ["Four", "Five", "Six", "Seven"], "correct": 2}, {"text": "Which is the LOWEST level of Bloom's Taxonomy?", "options": ["Creating", "Evaluating", "Applying", "Remembering"], "correct": 3}, {"text": "Which is the HIGHEST level of Bloom's Taxonomy?", "options": ["Remembering", "Understanding", "Analyzing", "Creating"], "correct": 3}, {"text": "Designing an experiment to test classical conditioning in humans is an example of which Bloom's level?", "options": ["Remembering", "Applying", "Analyzing", "Creating"], "correct": 3}, {"text": "Asking 'How reliable are Pavlov's conclusions?' is an example of which Bloom's level?", "options": ["Understanding", "Applying", "Evaluating", "Remembering"], "correct": 2}, {"text": "Asking 'What is an unconditioned stimulus?' is an example of which Bloom's level?", "options": ["Remembering", "Analyzing", "Creating", "Evaluating"], "correct": 0}, {"text": "Asking 'How could classical conditioning be used in advertising?' is an example of which Bloom's level?", "options": ["Remembering", "Understanding", "Applying", "Evaluating"], "correct": 2}, {"text": "How is Bloom's Taxonomy described metaphorically in the chapter?", "options": ["A circle", "A staircase or ladder for thinking skills", "A bridge", "A tree"], "correct": 1}, {"text": "During the 'Read' step of SQ3R, what should you focus on?", "options": ["Reading every word slowly", "Headings, bold text, chapter objectives, summaries, and emphasized sections", "Only the first paragraph of each chapter", "The pictures and images"], "correct": 1}, {"text": "Why should you annotate while reading?", "options": ["To make the textbook look more colorful", "To improve memory and help with studying", "To increase the textbook's resale value", "To impress your professor"], "correct": 1}, {"text": "Which is a recommended annotation method?", "options": ["Use a permanent marker for emphasis", "Write questions in the margins next to section headings; circle main ideas; underline supporting details", "Tear out pages you've read", "Write only on a separate sheet, never in the book"], "correct": 1}, {"text": "What can you use if you can't write directly in the book?", "options": ["Tape", "Sticky notes", "Glue", "Staples"], "correct": 1}, {"text": "How is highlighting described in the chapter?", "options": ["The most effective learning strategy", "A tool, not a learning strategy by itself", "A waste of time", "Only useful for visual learners"], "correct": 1}, {"text": "What is a problem with overmarking when highlighting?", "options": ["It uses too much ink", "It makes the page look messy", "Highlighting too much makes it hard to find key points", "It damages the book permanently"], "correct": 2}, {"text": "What is the trade-off (risk vs reward) of annotating textbooks?", "options": ["Risk: lower resale value; Reward: greater depth of learning", "Risk: reading slower; Reward: faster reading", "Risk: damaged book; Reward: better grades guaranteed", "There is no trade-off"], "correct": 0}, {"text": "What university did Chandra McQueen attend?", "options": ["Stanford University", "University of Virginia", "Cal-Berkeley", "Harvard University"], "correct": 1}, {"text": "What was Chandra McQueen's major(s)?", "options": ["Communication", "Pre-med", "Double major in American Government and Sociology", "English Literature"], "correct": 2}, {"text": "What sorority did Chandra McQueen join?", "options": ["Alpha Kappa Alpha", "Delta Sigma Theta", "Sigma Gamma Rho", "Zeta Phi Beta"], "correct": 1}, {"text": "What achievement was Chandra McQueen aiming for in her family?", "options": ["First doctor in her family", "First lawyer in her family", "First in her family to graduate from college", "First athlete to go pro"], "correct": 2}, {"text": "What was Chandra's main academic struggle in college?", "options": ["Too much homework", "Large lecture classes were overwhelming and she struggled with effective note-taking", "Difficulty making friends", "Financial issues"], "correct": 1}, {"text": "What grade did Chandra receive that was 'shocking and discouraging' to her?", "options": ["A C", "A D", "An F", "A B-minus"], "correct": 1}, {"text": "What is the key lesson from Chandra McQueen's experience?", "options": ["College is too hard for some students", "Note-taking, memory techniques, and study habits are crucial — learning HOW to learn matters", "You should never join a sorority", "Large classes are always bad"], "correct": 1}, {"text": "Why should class notes be reviewed?", "options": ["Because they are perfect as is", "Because they are often incomplete or unclear, and reviewing fills in gaps", "To impress the instructor", "It is not necessary to review notes"], "correct": 1}, {"text": "What is the '24-Hour Rule' in note-taking?", "options": ["You can only study for 24 hours straight", "Review your notes within 24 hours of class to reinforce learning and strengthen neural pathways", "Wait 24 hours before reviewing notes", "Notes should be 24 pages long"], "correct": 1}, {"text": "Why is the 24-Hour Rule effective?", "options": ["It strengthens neural pathways and improves memory before too much is forgotten", "It's required by all professors", "It saves time", "It makes notes look neater"], "correct": 0}, {"text": "What does the Outline Method use to show relationships between ideas?", "options": ["Bullet points only", "Color coding only", "A structured hierarchy showing main ideas and details", "Random scribbling"], "correct": 2}, {"text": "Formal outlines use which of the following?", "options": ["Drawings and sketches", "Roman numerals, letters, and numbers", "Just paragraphs", "Color codes"], "correct": 1}, {"text": "Informal outlines use what for organization?", "options": ["Roman numerals only", "Indentation and dashes for simplicity", "Tables and charts", "Numerical equations"], "correct": 1}, {"text": "The Outline Method works best for:", "options": ["Disorganized lectures", "Organized lectures and structured subjects like history or science", "Creative writing classes", "Any class regardless of structure"], "correct": 1}, {"text": "What are 'guided notes'?", "options": ["Notes copied from a friend", "Outlines or PowerPoint frameworks from instructors that students fill in with details", "Notes written by a tutor", "AI-generated notes"], "correct": 1}, {"text": "What is another name for the Cornell Note-Taking System?", "options": ["The Outline System", "The T-Note System", "The Mind Map System", "The Box System"], "correct": 1}, {"text": "Into how many sections does the Cornell system divide the page?", "options": ["Two", "Three", "Four", "Five"], "correct": 1}, {"text": "In the Cornell system, what goes in the Cue Column?", "options": ["Detailed lecture notes", "Keywords, questions, or main points", "A summary of the lecture", "Doodles and diagrams"], "correct": 1}, {"text": "What is the typical width of the Cue Column in the Cornell system?", "options": ["1 inch", "2 inches", "2.5 inches", "4 inches"], "correct": 2}, {"text": "Where is the Summary Section placed in the Cornell system?", "options": ["At the top of the page", "In the left column", "At the bottom of the page (about 2 inches high)", "In a separate notebook"], "correct": 2}, {"text": "What goes in the Cornell Summary Section?", "options": ["Random thoughts", "A summary of the key ideas in your own words", "The instructor's name", "Tomorrow's homework"], "correct": 1}, {"text": "The Cornell system is best for:", "options": ["Quick, casual notes", "Visual learners only", "Organizing information for easy review and self-quizzing", "Note-taking on field trips"], "correct": 2}, {"text": "What is a Think Link?", "options": ["A type of internet link", "A visual and flexible form of note-taking using lines, shapes, and words to connect ideas", "A linear list of notes", "A study group format"], "correct": 1}, {"text": "What is another name for a Think Link?", "options": ["Cornell map", "Outline diagram", "Mind map or word web", "Concept block"], "correct": 2}, {"text": "Which of the following is NOT one of the four Think Link designs mentioned?", "options": ["Standard Web", "Stair Step", "Tree Diagram", "Spiral Notebook"], "correct": 3}, {"text": "Which Think Link design has the main idea at the top with supporting ideas hanging down?", "options": ["Standard Web", "Stair Step", "Tree Diagram", "Jellyfish Map"], "correct": 3}, {"text": "Which Think Link design has a trunk and roots representing central concepts, with branches showing details?", "options": ["Tree Diagram", "Jellyfish Map", "Standard Web", "Stair Step"], "correct": 0}, {"text": "Which Think Link design shows ideas that build toward a conclusion?", "options": ["Standard Web", "Tree Diagram", "Stair Step", "Jellyfish Map"], "correct": 2}, {"text": "Think Links are especially great for which type of learner?", "options": ["Auditory learners", "Visual learners", "Kinesthetic learners", "Verbal learners"], "correct": 1}, {"text": "If your friends distract you when studying, what should you do?", "options": ["Stop being friends with them", "Explain your goals — true friends will understand", "Just deal with the distractions", "Study only late at night"], "correct": 1}, {"text": "When evaluating study materials, what should you prioritize?", "options": ["Easiest topics first", "The hardest topics first while you have the most energy", "Random topics", "Topics in alphabetical order"], "correct": 1}, {"text": "If your notes seem incomplete, what should you do?", "options": ["Skip those topics", "Compare with a classmate's notes", "Make up the missing parts", "Email the instructor every time"], "correct": 1}, {"text": "Why does meaning help memory?", "options": ["It doesn't", "Things that make sense are easier to remember", "Meaningful things are forgettable", "Memory works only with random facts"], "correct": 1}, {"text": "How can you better remember new vocabulary?", "options": ["Memorize the spelling alone", "Break the word into prefix, root, and suffix", "Write it 100 times", "Look it up only once"], "correct": 1}, {"text": "In the example given, what does 'Antebellum' mean by breaking down its parts?", "options": ["After the war", "During the war", "Before the war (ante = before, bellum = war)", "Without war"], "correct": 2}, {"text": "How long should each study session be, according to the chapter?", "options": ["One long 3-hour session", "Three 20-minute sessions with short breaks in between", "Continuous study with no breaks", "10-minute sessions only"], "correct": 1}, {"text": "Why is spaced learning over time better than one long session?", "options": ["It saves time", "Learning is stronger when spaced out over time", "It's more entertaining", "It doesn't matter"], "correct": 1}, {"text": "What is the chunking strategy?", "options": ["Eating snacks while studying", "Breaking large information into smaller chunks (e.g., a phone number 4808371557 → 480 837 1557)", "Studying in chunks of 1 hour", "Memorizing large blocks of text"], "correct": 1}, {"text": "When using chunking, how many items should you limit groups to?", "options": ["3-5 items", "7-10 items", "15-20 items", "Over 25 items"], "correct": 1}, {"text": "Which of the following is recommended when organizing study material?", "options": ["Study similar subjects back-to-back (e.g., biology and chemistry)", "Avoid studying similar subjects back-to-back (study biology then history, not biology and chemistry together)", "Always study one subject for the entire day", "Random order is best"], "correct": 1}, {"text": "What does 'Focus on the Middle' mean as a study strategy?", "options": ["Always study the middle chapter first", "We remember what we study first and last best, so give extra attention to topics in the middle of the session", "Sit in the middle of the classroom", "Use middle-difficulty questions only"], "correct": 1}, {"text": "What does 'Recite' mean in study techniques?", "options": ["Read silently", "Say the information out loud in your own words", "Write it down", "Sing it"], "correct": 1}, {"text": "What does 'Rehearse' mean in this context?", "options": ["Practice with a friend", "Repeat silently to yourself", "Act it out on stage", "Write a script"], "correct": 1}, {"text": "How should keywords be used to trigger memory?", "options": ["Write a keyword on one side of an index card and the explanation on the other; review by recalling everything from the keyword", "Make sentences with the keyword", "Memorize keywords without context", "Use only one keyword per chapter"], "correct": 0}, {"text": "What size are the recommended flash cards?", "options": ["2x3", "3x5", "5x7", "8x10"], "correct": 1}, {"text": "What goes on the front of a flash card?", "options": ["Definition or explanation", "Term or idea", "An image only", "Nothing"], "correct": 1}, {"text": "What goes on the back of a flash card?", "options": ["Term or idea", "Definition, explanation, or example", "Random notes", "The chapter number"], "correct": 1}, {"text": "What is a recommended flash card self-testing strategy?", "options": ["Test only once before the exam", "Make two piles — 'know well' and 'still learning' — and reduce the stack as you master the material", "Test in alphabetical order only", "Use the same order every time"], "correct": 1}, {"text": "When using flash cards, you should:", "options": ["Test only term-to-definition direction", "Test only definition-to-term direction", "Test both directions (term → definition AND definition → term)", "Avoid testing direction altogether"], "correct": 2}, {"text": "Why should you shuffle flash cards?", "options": ["It looks more impressive", "To avoid memorizing in order", "To save time", "It is not necessary"], "correct": 1}, {"text": "How often should you review your notes?", "options": ["Only before exams", "Every 1-2 weeks regularly", "Once a semester", "Never"], "correct": 1}], "tfs": [{"text": "Mary Haynes was a communication major at Stanford University.", "correct": true}, {"text": "Mary Haynes preferred writing papers over discussing ideas.", "correct": false}, {"text": "Reading is described as a one-way communication from author to reader.", "correct": false}, {"text": "Reading is a two-way interactive process between the author and the reader.", "correct": true}, {"text": "Before reading, you should ask why you are reading and what you need to get from it.", "correct": true}, {"text": "The syllabus provides guidance on what to focus on while reading.", "correct": true}, {"text": "You should always expect to master difficult college material on the first read.", "correct": false}, {"text": "Hunger and restlessness are examples of internal distractions.", "correct": true}, {"text": "The three key reading purposes are: to understand, to evaluate analytically, and for practical application.", "correct": true}, {"text": "SQ3R stands for Survey, Question, Read, Recite, Review.", "correct": true}, {"text": "Surveying involves previewing the material before deep reading.", "correct": true}, {"text": "Glossaries, indexes, and bibliographies are examples of front matter.", "correct": false}, {"text": "The Question step encourages active engagement with the material.", "correct": true}, {"text": "During the Read step, you should focus on every single word equally.", "correct": false}, {"text": "Pavlov's dogs salivated in response to a bell after the bell was paired with food.", "correct": true}, {"text": "In Pavlov's experiment, food is the unconditioned stimulus.", "correct": true}, {"text": "Salivation in response to the bell alone is the conditioned response.", "correct": true}, {"text": "Bloom's Taxonomy has six levels of thinking.", "correct": true}, {"text": "Remembering is the highest level of Bloom's Taxonomy.", "correct": false}, {"text": "Creating is the highest level of Bloom's Taxonomy.", "correct": true}, {"text": "Bloom's Taxonomy is described as a staircase or ladder for thinking skills.", "correct": true}, {"text": "Annotating textbooks improves memory and helps with studying.", "correct": true}, {"text": "Highlighting alone is a complete and effective learning strategy.", "correct": false}, {"text": "Sticky notes can be used if you can't write directly in a book.", "correct": true}, {"text": "Overmarking with highlighter makes it harder to find key points.", "correct": true}, {"text": "Chandra McQueen attended the University of Virginia and double-majored in American Government and Sociology.", "correct": true}, {"text": "Chandra was a member of the Delta Sigma Theta sorority.", "correct": true}, {"text": "Chandra McQueen received her first D in college, which was discouraging.", "correct": true}, {"text": "Class notes are usually complete and require no review.", "correct": false}, {"text": "Reviewing notes within 24 hours strengthens neural pathways and improves memory.", "correct": true}, {"text": "Formal outlines use Roman numerals, letters, and numbers.", "correct": true}, {"text": "The Cornell Note-Taking System is also called the T-Note System.", "correct": true}, {"text": "The Cornell system divides the page into three sections: Cue, Notes, and Summary.", "correct": true}, {"text": "In the Cornell system, the Cue Column is on the right side of the page.", "correct": false}, {"text": "The Cornell summary section is placed at the bottom of the page.", "correct": true}, {"text": "A think link is also called a mind map or word web.", "correct": true}, {"text": "The four Think Link designs include Standard Web, Stair Step, Tree Diagram, and Jellyfish Map.", "correct": true}, {"text": "Think links are especially helpful for visual learners.", "correct": true}, {"text": "Things that make sense and have meaning are easier to remember.", "correct": true}, {"text": "Three 20-minute study sessions are generally more effective than one long session.", "correct": true}, {"text": "Cramming for hours straight is the best way to retain information long-term.", "correct": false}, {"text": "Chunking involves breaking large information into smaller groups, ideally 7-10 items.", "correct": true}, {"text": "Studying biology and chemistry back-to-back is recommended.", "correct": false}, {"text": "We tend to remember what we study first and last better than what's in the middle.", "correct": true}, {"text": "Reciting means saying information out loud in your own words.", "correct": true}, {"text": "Flash cards should test only one direction (term to definition).", "correct": false}, {"text": "Shuffling flash cards helps avoid memorizing them in a fixed order.", "correct": true}, {"text": "Flash cards work best when used only the day before an exam.", "correct": false}, {"text": "On a flash card, the front typically has the term and the back has the definition or explanation.", "correct": true}, {"text": "Reviewing notes regularly every 1-2 weeks is more effective than letting them sit until exam time.", "correct": true}]}];
+
+const container = document.getElementById('questions-container');
+const form = document.getElementById('quiz-form');
+const submitBtn = document.getElementById('submit-btn');
+const resetBtn = document.getElementById('reset-btn');
+const progressText = document.getElementById('progress-text');
+const scorePanel = document.getElementById('score-panel');
+
+let totalQuestions = 0;
+let submitted = false;
+
+function renderQuiz() {
+  let qIndex = 0;
+  let html = '';
+
+  QUIZ_DATA.forEach(ch => {
+    html += `<div class="chapter-card">
+      <h2>${escapeHtml(ch.title)}</h2>
+      <div class="ch-meta">${ch.mcqs.length} multiple choice · ${ch.tfs.length} true/false</div>
+    </div>`;
+
+    html += `<div class="section-label">Multiple Choice</div>`;
+    ch.mcqs.forEach(q => {
+      qIndex++;
+      const qid = `q${qIndex}`;
+      const dataAttrs = `data-qid="${qid}" data-correct="${q.correct}" data-type="mcq"`;
+      let optsHtml = '';
+      q.options.forEach((opt, i) => {
+        const letter = String.fromCharCode(65 + i);
+        optsHtml += `
+          <label class="opt-label" data-opt-idx="${i}">
+            <input type="radio" name="${qid}" value="${i}" required>
+            <span><span class="opt-letter">${letter})</span> ${escapeHtml(opt)}</span>
+          </label>`;
+      });
+      html += `<div class="q-card" ${dataAttrs}>
+        <div class="q-text"><span class="num">${qIndex}.</span>${escapeHtml(q.text)}<span class="req-star">*</span></div>
+        <div class="options">${optsHtml}</div>
+      </div>`;
+    });
+
+    html += `<div class="section-label">True / False</div>`;
+    ch.tfs.forEach(q => {
+      qIndex++;
+      const qid = `q${qIndex}`;
+      const correctVal = q.correct ? 'true' : 'false';
+      const dataAttrs = `data-qid="${qid}" data-correct="${correctVal}" data-type="tf"`;
+      html += `<div class="q-card" ${dataAttrs}>
+        <div class="q-text"><span class="num">${qIndex}.</span>${escapeHtml(q.text)}<span class="req-star">*</span></div>
+        <div class="options">
+          <label class="opt-label" data-opt-val="true">
+            <input type="radio" name="${qid}" value="true" required>
+            <span>True</span>
+          </label>
+          <label class="opt-label" data-opt-val="false">
+            <input type="radio" name="${qid}" value="false" required>
+            <span>False</span>
+          </label>
+        </div>
+      </div>`;
+    });
+  });
+
+  totalQuestions = qIndex;
+  container.innerHTML = html;
+  updateProgress();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function updateProgress() {
+  const answered = form.querySelectorAll('input[type=radio]:checked').length;
+  progressText.textContent = `${answered} of ${totalQuestions} answered`;
+}
+
+form.addEventListener('change', updateProgress);
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (submitted) return;
+  gradeQuiz();
+});
+
+function gradeQuiz() {
+  let correct = 0, wrong = 0, blank = 0;
+  const cards = container.querySelectorAll('.q-card');
+
+  cards.forEach(card => {
+    const qid = card.dataset.qid;
+    const type = card.dataset.type;
+    const correctVal = card.dataset.correct;
+    const picked = form.querySelector(`input[name="${qid}"]:checked`);
+    const labels = card.querySelectorAll('.opt-label');
+
+    card.querySelectorAll('input[type=radio]').forEach(r => r.disabled = true);
+
+    if (!picked) {
+      blank++;
+      card.classList.add('unanswered');
+      labels.forEach(l => {
+        const matches = type === 'mcq'
+          ? l.dataset.optIdx === correctVal
+          : l.dataset.optVal === correctVal;
+        if (matches) l.classList.add('correct-opt');
+      });
+      const tag = document.createElement('span');
+      tag.className = 'result-tag r-blank';
+      tag.textContent = 'Skipped';
+      card.appendChild(tag);
+      return;
+    }
+
+    const pickedVal = picked.value;
+    const isCorrect = pickedVal === correctVal;
+
+    labels.forEach(l => {
+      const valMatch = type === 'mcq'
+        ? l.dataset.optIdx === correctVal
+        : l.dataset.optVal === correctVal;
+      const pickedMatch = type === 'mcq'
+        ? l.dataset.optIdx === pickedVal
+        : l.dataset.optVal === pickedVal;
+
+      if (valMatch) l.classList.add('correct-opt');
+      if (pickedMatch && !isCorrect) l.classList.add('wrong-pick');
+    });
+
+    const tag = document.createElement('span');
+    tag.className = 'result-tag ' + (isCorrect ? 'r-correct' : 'r-wrong');
+    tag.textContent = isCorrect ? '✓ Correct' : '✗ Incorrect';
+    card.appendChild(tag);
+
+    if (isCorrect) {
+      correct++;
+      card.classList.add('correct');
+    } else {
+      wrong++;
+      card.classList.add('incorrect');
+    }
+  });
+
+  document.getElementById('score-big').textContent = `${correct} / ${totalQuestions}`;
+  const pct = ((correct / totalQuestions) * 100).toFixed(1);
+  document.getElementById('score-pct').textContent = `${pct}%`;
+  document.getElementById('s-correct').textContent = correct;
+  document.getElementById('s-wrong').textContent = wrong;
+  document.getElementById('s-blank').textContent = blank;
+  scorePanel.classList.remove('hidden');
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitted';
+  submitted = true;
+
+  scorePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+resetBtn.addEventListener('click', () => {
+  if (submitted && !confirm('Reset the form and start over?')) return;
+  if (!submitted && !confirm('Clear all your answers?')) return;
+  location.reload();
+});
+
+renderQuiz();
+</script>
+</body>
+</html>
